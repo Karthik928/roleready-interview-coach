@@ -120,7 +120,7 @@ def main() -> None:
     jd_text, requirement_map = load_inputs()
     api_key = os.environ["GOOGLE_API_KEY"]
     llm = ChatGoogleGenerativeAI(
-        model="gemini-1.5-flash", google_api_key=api_key, temperature=0
+        model="gemini-3.6-flash", google_api_key=api_key, temperature=0
     )
 
     questions = generate_questions(
