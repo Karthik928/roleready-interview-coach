@@ -9,8 +9,9 @@ designed to help candidates prepare—not to decide whether they have a skill or
 to score or rank candidates.
 
 > **Current status:** This repository contains a command-line prototype for
-> requirement-to-resume evidence mapping. Interview-question generation and
-> interactive answer practice are planned, but are not implemented yet.
+> requirement-to-resume evidence mapping and role-specific interview-question
+> generation. Interactive answer practice is planned, but is not implemented
+> yet.
 
 ## What it does today
 
@@ -21,6 +22,8 @@ to score or rank candidates.
    to classify the evidence as `supported`, `partial`, or `not_found`.
 4. Prints a short preparation note and writes the results to
    `requirement_map.csv`.
+5. Generates concrete, role-specific questions to address evidence gaps and
+   probe supported requirements in more depth.
 
 `not_found` means no supporting passage was found in the resume. It does **not**
 mean the candidate lacks that skill.
@@ -79,9 +82,19 @@ python main.py
 ```
 
 The requirement map is saved to `requirement_map.csv` in the repository
-directory. Resume PDF, job-description text, `.env`, and the generated CSV are
+directory. Resume PDF, job-description text, `.env`, and generated outputs are
 gitignored to help prevent accidental commits. See [`data/README.md`](data/README.md)
 for document-handling guidance.
+
+Generate role-specific interview questions from the job description and
+requirement map:
+
+```powershell
+python generate_questions.py
+```
+
+Run this after `python main.py`. Questions are grouped by category in the
+terminal and saved to `interview_questions.json`, which is gitignored.
 
 ## Technology
 
@@ -107,8 +120,6 @@ information.
 
 ## Planned
 
-- Generate a small, role-specific set of technical, behavioral, and
-  experience-based interview questions.
 - Let candidates practice one question at a time and receive feedback on
   relevance, specificity, and answer structure.
 - Add follow-up questions, STAR coaching, and saved practice sessions.

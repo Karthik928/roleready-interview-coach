@@ -7,3 +7,4 @@ __pycache__/
 data/resume.pdf
 data/job_description.txt
 requirement_map.csv
+interview_questions.json
