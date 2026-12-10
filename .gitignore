@@ -1,0 +1,9 @@
+.env
+venv/
+__pycache__/
+*.pyc
+
+# Don't commit real personal documents or their output
+data/resume.pdf
+data/job_description.txt
+requirement_map.csv
